@@ -180,6 +180,7 @@ Below is an exhaustive list of the free and open-source software for self-hostin
 | [Mosquitto](https://mosquitto.org/) | MQTT broker | [Link](../components/mosquitto/README.md) |
 | [Mozhi](https://codeberg.org/aryak/mozhi) | Frontend for translation engines | [Link](../components/mozhi/README.md) |
 | [Mumble](https://www.mumble.info/) | Low-latency voice chat application | [Link](../components/mumble/README.md) |
+| [NATS](https://nats.io/) | A lightweight publish/subscribe message broker | [Link](../components/nats/README.md) |
 | [Navidrome](https://www.navidrome.org/) | Subsonic-API compatible music server | [Link](../components/navidrome/README.md) |
 | [Neko](https://neko.m1k1o.net/) | A virtual browser or even desktop environment | [Link](../components/neko/README.md) |
 | [NetBox](https://docs.netbox.dev/en/stable/) | IP address (IPAM) and data center infrastructure (DCIM) management | [Link](../components/netbox/README.md) |
