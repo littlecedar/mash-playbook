@@ -103,6 +103,7 @@
 * Healthchecks: v5.0
 * Heimdall: 2.8.4
 * Heyform: v3.0.6
+* Hindsight: 1.1.0
 * Homarr: v2.13.1
 * Hubsite Static Web Server: 2.44.3
 * I2P: 2.14.1
