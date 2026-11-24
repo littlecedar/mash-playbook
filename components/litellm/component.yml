@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2026 Robin Miller
-# 
+#
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
@@ -11,11 +11,11 @@ description: LiteLLM is one gateway for all your models, tools, and agents.
 inject:
   systemd_service_manager:
     services:
-    - name: "{{ litellm_identifier }}.service"
-      priority: 2000
-      groups: [mash, litellm]
-      when: "{{ litellm_enabled }}"
-      restart_necessary: "{{ litellm_restart_necessary }}"
+      - name: "{{ litellm_identifier }}.service"
+        priority: 2000
+        groups: [mash, litellm]
+        when: "{{ litellm_enabled }}"
+        restart_necessary: "{{ litellm_restart_necessary }}"
   postgres:
     managed_databases:
       - name: "{{ litellm_database_name }}"
