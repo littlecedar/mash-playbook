@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://forgejo.littlecedar.net/littlecedar/ansible-role-mash-localai.git
-  version: main
+  version: 73e68464a9b0ad49b9ac4be7d6e3bfed554c49d4
   name: localai
