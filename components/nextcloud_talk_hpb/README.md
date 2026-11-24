@@ -127,6 +127,7 @@ nextcloud_talk_hpb_janus_stun_port: 5349
 ## Tags Available
 
 The role provides these tags:
+
 - `setup-mash-nextcloud-talk-hpb`
 - `setup-all`
 - `install-mash-nextcloud-talk-hpb`
@@ -171,7 +172,7 @@ curl -I https://talk.example.com
 
 In Nextcloud Admin → Talk → Advanced settings:
 
-```
+```txt
 Turn server: turn:talk.example.com:443?transport=udp
 Turn server: turn:talk.example.com:443?transport=tcp
 STUN server: stun:talk.example.com:443
