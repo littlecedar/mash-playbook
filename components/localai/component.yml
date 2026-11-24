@@ -4,9 +4,14 @@
 
 ---
 
-activation_prefix: localai_
 description: Run open models for chat, images, speech and video on your own machines.
+docs:
+  name: LocalAI
+  url: https://localai.io
+  section: foss
+activation_prefix: localai_
 
+# Entries added to other components' lists, while those components are in use
 inject:
   systemd_service_manager:
     services:
@@ -15,9 +20,18 @@ inject:
         groups: [mash, localai]
         when: "{{ localai_enabled }}"
         restart_necessary: "{{ localai_restart_necessary }}"
+      - name: "{{ localai_worker_identifier }}.service"
+        priority: 2100
+        groups: [mash, localai]
+        when: "{{ localai_enabled and localai_distributed_enabled and localai_worker_manage }}"
+        restart_necessary: "{{ localai_restart_necessary }}"
   postgres:
     managed_databases:
-      - name: "{{ localai_auth_database_name }}"
-        username: "{{ localai_authn_database_postgres_username }}"
-        password: "{{ localai_authn_database_postgres_password }}"
-        when: "{{ localai_enabled and localai_auth_enabled and (localai_auth_database_postgres_hostname == postgres_connection_hostname) }}"
+      - name: "{{ localai_database_name }}"
+        username: "{{ localai_database_username }}"
+        password: "{{ localai_database_password }}"
+        when: "{{ localai_enabled and localai_database_type == 'postgres' and localai_database_hostname == postgres_connection_hostname }}"
+      - name: "{{ localai_collections_database_name }}"
+        username: "{{ localai_collections_database_username }}"
+        password: "{{ localai_collections_database_password }}"
+        when: "{{ localai_enabled and localai_database_type == 'postgres' and localai_collections_vector_engine == 'postgres' and localai_collections_database_hostname == postgres_connection_hostname }}"

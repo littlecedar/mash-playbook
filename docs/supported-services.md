@@ -154,6 +154,7 @@ Below is an exhaustive list of the free and open-source software for self-hostin
 | [Linkwarden](https://github.com/linkwarden/linkwarden) | Collaborative bookmark manager | [Link](../components/linkwarden/README.md) |
 | [listmonk](https://listmonk.app) | One-way mailing list and newsletter manager | [Link](../components/listmonk/README.md) |
 | [LLDAP](https://github.com/lldap/lldap/) | Lightweight authentication server with a simplified LDAP interface | [Link](../components/lldap/README.md) |
+| [LocalAI](https://localai.io) | Run open models for chat, images, speech and video on your own machines. | [Link](../components/localai/README.md) |
 | [Lute](https://github.com/LuteOrg/lute-v3) | Learning foreign languages through reading | [Link](../components/lute/README.md) |
 | [MailCatcher](http://mailcatcher.me/) | SMTP server which catches messages and shows them in a web UI | [Link](../components/mailcatcher/README.md) |
 | [MailCrab](https://github.com/tweedegolf/mailcrab) | SMTP test server for development | [Link](../components/mailcrab/README.md) |
@@ -178,6 +179,7 @@ Below is an exhaustive list of the free and open-source software for self-hostin
 | [Mosquitto](https://mosquitto.org/) | MQTT broker | [Link](../components/mosquitto/README.md) |
 | [Mozhi](https://codeberg.org/aryak/mozhi) | Frontend for translation engines | [Link](../components/mozhi/README.md) |
 | [Mumble](https://www.mumble.info/) | Low-latency voice chat application | [Link](../components/mumble/README.md) |
+| [NATS](https://nats.io/) | A lightweight publish/subscribe message broker | [Link](../components/nats/README.md) |
 | [Navidrome](https://www.navidrome.org/) | Subsonic-API compatible music server | [Link](../components/navidrome/README.md) |
 | [Neko](https://neko.m1k1o.net/) | A virtual browser or even desktop environment | [Link](../components/neko/README.md) |
 | [NetBox](https://docs.netbox.dev/en/stable/) | IP address (IPAM) and data center infrastructure (DCIM) management | [Link](../components/netbox/README.md) |

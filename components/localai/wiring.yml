@@ -10,19 +10,20 @@ localai_gid: "{{ mash_playbook_gid }}"
 localai_identifier: "{{ mash_playbook_service_identifier_prefix }}localai"
 localai_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}localai"
 
-localai_systemd_required_services_list_auto: |
+# The role derives the PostgreSQL and NATS networks itself, from the hostname comparison in its
+# `localai_container_additional_networks_auto`. The playbook only adds the reverse-proxy network,
+# and composes the role's own lists rather than replacing them: generated group_vars outrank role
+# defaults, so setting `localai_container_additional_networks_auto` here would shadow the
+# derivation. `localai_systemd_required_services_list_auto` is left alone for the same reason —
+# the role already adds `postgres.service` and `nats.service` there.
+localai_container_additional_networks: |
   {{
-    ([postgres_identifier ~ '.service'] if postgres_enabled | default(false) and (localai_auth_database_postgres_hostname == postgres_connection_hostname) else [])
-  }}
-
-localai_container_additional_networks_auto: |
-  {{
-    ([mash_playbook_reverse_proxyable_services_additional_network] if mash_playbook_reverse_proxyable_services_additional_network else [])
-    +
-    ([postgres_container_network] if postgres_enabled | default(false) and (localai_auth_database_postgres_hostname == postgres_connection_hostname) and localai_container_network != postgres_container_network else [])
+    (
+      localai_container_additional_networks_auto
+      + localai_container_additional_networks_custom
+      + ([mash_playbook_reverse_proxyable_services_additional_network] if mash_playbook_reverse_proxyable_services_additional_network else [])
+    ) | unique
   }}
 
 localai_container_labels_traefik_enabled: "{{ mash_playbook_traefik_labels_enabled }}"
 localai_container_labels_traefik_docker_network: "{{ mash_playbook_reverse_proxyable_services_additional_network }}"
-localai_container_labels_traefik_compression_middleware_enabled: "{{ mash_playbook_reverse_proxy_traefik_middleware_compession_enabled }}"
-localai_container_labels_traefik_compression_middleware_name: "{{ mash_playbook_reverse_proxy_traefik_middleware_compession_name if mash_playbook_reverse_proxy_traefik_middleware_compession_enabled else '' }}"

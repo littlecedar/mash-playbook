@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Robin Miller
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+localai_distributed_nats_hostname: "{{ nats_identifier }}"
+localai_distributed_nats_token: "{{ nats_token }}"
