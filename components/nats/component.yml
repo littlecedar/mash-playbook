@@ -5,6 +5,7 @@
 ---
 
 activation_prefix: nats_
+description: High-performance messaging system for services and agents.
 
 # Entries added to other components' lists, while this component is in use.
 inject:
