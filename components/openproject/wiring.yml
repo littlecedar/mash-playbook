@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Little Cedar Group
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+# Role default is true; disabled unless inventory enables it.
+openproject_enabled: false
+
+openproject_identifier: "{{ mash_playbook_service_identifier_prefix }}openproject"
+
+openproject_base_path: "{{ mash_playbook_base_path }}/{{ mash_playbook_service_base_directory_name_prefix }}openproject"
+
+# Slim image app user is 1000; role rejects other values (docmost/ghostfolio fixed-UID pattern).
+openproject_uid: 1000
+openproject_gid: 1000
+
+openproject_systemd_required_services_list_auto: |
+  {{
+    ([postgres_identifier ~ '.service'] if postgres_enabled | default(false) and (openproject_database_hostname == postgres_connection_hostname or openproject_database_socket_enabled) else [])
+    +
+    ([memcached_identifier ~ '.service'] if memcached_enabled | default(false) and openproject_memcached_enabled | default(false) else [])
+  }}
+
+openproject_container_additional_networks_auto: |
+  {{
+    ([mash_playbook_reverse_proxyable_services_additional_network] if mash_playbook_reverse_proxyable_services_additional_network else [])
+    +
+    ([memcached_container_network] if memcached_enabled | default(false) and openproject_memcached_enabled | default(false) and openproject_container_network != memcached_container_network else [])
+    +
+    ([postgres_container_network] if postgres_enabled | default(false) and (openproject_database_hostname == postgres_connection_hostname and openproject_container_network != postgres_container_network and not openproject_database_socket_enabled) else [])
+  }}
+
+openproject_container_labels_traefik_enabled: "{{ mash_playbook_traefik_labels_enabled }}"
+openproject_container_labels_traefik_docker_network: "{{ mash_playbook_reverse_proxyable_services_additional_network }}"
+
+openproject_hocuspocus_container_labels_traefik_enabled: "{{ mash_playbook_traefik_labels_enabled }}"
+
+# Role default is true; use playbook memcached only when enabled, else file store.
+openproject_memcached_enabled: "{{ memcached_enabled | default(false) }}"

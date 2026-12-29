@@ -198,6 +198,7 @@ Below is an exhaustive list of the free and open-source software for self-hostin
 | [ONLYOFFICE Docs](https://helpcenter.onlyoffice.com/docs) | Online office suite comprising viewers and editors | [Link](../components/onlyoffice_docs/README.md) |
 | [Open Archiver](https://github.com/LogicLabs-OU/OpenArchiver) | Archives, indexes and searches emails from various platforms | [Link](../components/openarchiver/README.md) |
 | [Opengist](https://opengist.io/) | Pastebin powered by Git | [Link](../components/opengist/README.md) |
+| [OpenProject](https://www.openproject.org/) | Web-based project management and collaboration application | [Link](../components/openproject/README.md) |
 | [OpenRegex](https://github.com/SunneV/OpenRegex) | Web-based regular expression (regex) tester and debugger | [Link](../components/openregex/README.md) |
 | [OrigamiVault](https://github.com/origamivault/origamivault) | Encrypted paper storage | [Link](../components/origamivault/README.md) |
 | [OTS](https://ots.fyi/) | One-Time-Secret sharing platform | [Link](../components/ots/README.md) |

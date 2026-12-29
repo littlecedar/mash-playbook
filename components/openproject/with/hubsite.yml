@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Little Cedar Group
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+# OpenProject
+mash_playbook_hubsite_service_openproject_enabled: "{{ openproject_enabled }}"
+mash_playbook_hubsite_service_openproject_name: "OpenProject"
+mash_playbook_hubsite_service_openproject_url: "{{ 'https' if (openproject_https_enabled | bool) else 'http' }}://{{ openproject_hostname }}{{ openproject_path_prefix }}"
+mash_playbook_hubsite_service_openproject_logo_location: ""
+mash_playbook_hubsite_service_openproject_description: "Web-based project management and collaboration application"
+mash_playbook_hubsite_service_openproject_priority: 1000

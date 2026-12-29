@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Little Cedar Group
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+openproject_database_hostname: "{{ postgres_connection_hostname if postgres_enabled and not openproject_database_socket_enabled else '' }}"
+openproject_database_port: "{{ postgres_connection_port if postgres_enabled else 5432 }}"
+openproject_database_password: "{{ (mash_playbook_generic_secret_key + ':openproject.db') | hash('sha512') | to_uuid }}"
+openproject_database_sslmode: "{{ 'disable' if postgres_enabled and (openproject_database_hostname == postgres_connection_hostname or openproject_database_socket_enabled) else 'prefer' }}"
+openproject_database_socket_path_host: "{{ postgres_run_path }}"

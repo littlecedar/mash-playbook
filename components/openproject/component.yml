@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026 Little Cedar Group
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+description: Web-based project management and collaboration application
+docs:
+  name: OpenProject
+  url: https://www.openproject.org/
+  section: foss
+activation_prefix: openproject_
+
+inject:
+  systemd_service_manager:
+    services:
+      - name: "{{ openproject_identifier }}.service"
+        priority: 2000
+        restart_necessary: "{{ openproject_restart_necessary | bool }}"
+        groups: [mash, openproject]
+        when: "{{ openproject_enabled }}"
+      - name: "{{ openproject_worker_identifier }}.service"
+        priority: 2000
+        restart_necessary: "{{ openproject_restart_necessary | bool }}"
+        groups: [mash, openproject]
+        when: "{{ openproject_enabled }}"
+      - name: "{{ openproject_cron_identifier }}.service"
+        priority: 2000
+        restart_necessary: "{{ openproject_restart_necessary | bool }}"
+        groups: [mash, openproject]
+        when: "{{ openproject_enabled }}"
+      - name: "{{ openproject_hocuspocus_identifier }}.service"
+        priority: 2000
+        restart_necessary: "{{ openproject_restart_necessary | bool }}"
+        groups: [mash, openproject]
+        when: "{{ openproject_enabled and openproject_hocuspocus_enabled }}"
+  hubsite:
+    services:
+      - name: "{{ mash_playbook_hubsite_service_openproject_name }}"
+        url: "{{ mash_playbook_hubsite_service_openproject_url }}"
+        logo_location: "{{ mash_playbook_hubsite_service_openproject_logo_location }}"
+        description: "{{ mash_playbook_hubsite_service_openproject_description }}"
+        priority: "{{ mash_playbook_hubsite_service_openproject_priority }}"
+        when: "{{ mash_playbook_hubsite_service_openproject_enabled }}"
+  postgres:
+    managed_databases:
+      - name: "{{ openproject_database_name }}"
+        username: "{{ openproject_database_username }}"
+        password: "{{ openproject_database_password }}"
+        additional_sql_queries: "{{ [('\\c ' ~ openproject_database_name), 'CREATE EXTENSION IF NOT EXISTS pg_trgm;', 'CREATE EXTENSION IF NOT EXISTS btree_gist;', 'CREATE EXTENSION IF NOT EXISTS unaccent;'] }}"
+        when: "{{ openproject_enabled and (openproject_database_hostname == postgres_connection_hostname or openproject_database_socket_enabled) }}"
