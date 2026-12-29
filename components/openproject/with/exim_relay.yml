@@ -1,0 +1,16 @@
+# SPDX-FileCopyrightText: 2026 Little Cedar Group
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+mash_playbook_openproject_exim_relay_integration_enabled: "{{ exim_relay_enabled | default(false) }}"
+
+openproject_smtp_enabled: "{{ exim_relay_enabled | default(false) }}"
+openproject_smtp_address: "{{ exim_relay_identifier if (exim_relay_enabled | default(false)) else '' }}"
+openproject_smtp_port: 8025
+openproject_smtp_domain: "{{ (exim_relay_sender_address | split('@'))[1] if (exim_relay_enabled | default(false)) else '' }}"
+openproject_smtp_authentication: "{{ mash_playbook_openproject_exim_relay_smtp_authentication | default('none') }}"
+openproject_smtp_user_name: "{{ mash_playbook_openproject_exim_relay_smtp_user_name | default('') }}"
+openproject_smtp_password: "{{ mash_playbook_openproject_exim_relay_smtp_password | default('') }}"
+openproject_smtp_enable_starttls_auto: false

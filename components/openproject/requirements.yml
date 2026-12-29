@@ -1,5 +1,5 @@
 ---
 
 - src: git+https://github.com/littlecedar/ansible-role-openproject.git
-  version: 9ade9199e1b831340ef0cbef135334596e5eab2e
+  version: b1a70607c424fed88f0eaad0892421155f1d1abf
   name: openproject

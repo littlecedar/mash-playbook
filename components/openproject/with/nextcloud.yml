@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: 2026 Little Cedar Group
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+mash_playbook_openproject_nextcloud_integration_enabled: "{{ nextcloud_enabled | default(false) }}"
+
+mash_playbook_openproject_nextcloud_url: "{{ ('https://' ~ nextcloud_hostname ~ (nextcloud_path_prefix | default(''))) if nextcloud_enabled else '' }}"

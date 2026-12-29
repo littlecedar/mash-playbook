@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Little Cedar Group
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+
+mash_playbook_openproject_authentik_integration_enabled: "{{ authentik_enabled | default(false) }}"
+
+mash_playbook_openproject_authentik_provider_slug: openproject
+openproject_authentik_client_id: openproject
+openproject_authentik_client_secret: "{{ mash_playbook_openproject_authentik_client_secret | default((mash_playbook_generic_secret_key + ':openproject.oidc') | hash('sha512') | to_uuid) }}"
+
+openproject_oidc_providers: >
+  {{
+    ({
+      'authentik': {
+        'display_name': 'Authentik',
+        'identifier': openproject_authentik_client_id,
+        'secret': openproject_authentik_client_secret,
+        'issuer': 'https://' ~ authentik_hostname ~ '/application/o/' ~ mash_playbook_openproject_authentik_provider_slug ~ '/',
+        'authorization_endpoint': 'https://' ~ authentik_hostname ~ '/application/o/authorize/',
+        'token_endpoint': 'https://' ~ authentik_hostname ~ '/application/o/token/',
+        'userinfo_endpoint': 'https://' ~ authentik_hostname ~ '/application/o/userinfo/',
+        'end_session_endpoint': 'https://' ~ authentik_hostname ~ '/application/o/' ~ mash_playbook_openproject_authentik_provider_slug ~ '/end-session/',
+        'additional_form_action_urls': ['https://' ~ authentik_hostname ~ '/application/o/authorize/']
+      }
+    } if mash_playbook_openproject_authentik_integration_enabled | bool else {})
+  }}
